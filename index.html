@@ -358,8 +358,8 @@ footer{margin-top:28px;font-size:14px;color:var(--muted)}
     {ini:"2026-11-23", fim:"2026-11-23", t:"Black das Influs", d:"Até 60% e máscara de cílios preta de brinde acima de R$ 349, só pelo seu link. Último dia.", q:"hoje"},
     {ini:"2026-11-23", fim:"2026-11-23", t:"Multistick de brinde", d:"Acima de R$ 249, a cliente escolhe a cor. Até as 18h.", q:"até 18h"},
     {ini:"2026-11-24", fim:"2026-11-26", t:"Black Week", d:"Site inteiro com até 60%. Até as 18h do dia 26, quando começa a Black Friday.", q:"24 a 26/11"},
-    {ini:"2026-11-26", fim:"2026-11-30", t:"Black Friday", d:"Das 18h do dia 26 às 9h do dia 30: kits com até 50% OFF, unitários com até 35% OFF, 20% extra em todo o site com o seu cupom, frete grátis em todo o site, necessaire acima de R$ 199 e máscara de cílios preta de brinde acima de R$ 349.", q:"26/11 18h a 30/11 9h"},
-    {ini:"2026-11-27", fim:"2026-11-30", t:"Duo skincare", d:"Hidratante primer e protetor solar FPS50 com 50%, compre 1 e ganhe outro. Das 10h do dia 27 às 18h do dia 30.", q:"27 a 30/11"}
+    {ini:"2026-11-26", fim:"2026-11-29", t:"Black Friday", d:"Até 50% OFF no site todo, 20% extra com cupom e frete grátis. Encerrada na manhã do dia 30.", q:"26 a 30/11"},
+    {ini:"2026-11-30", fim:"2026-11-30", t:"Cyber Monday", d:"Última oportunidade: até 50% OFF nos produtos, brinde e frete grátis nas compras acima de R$ 199, e mais 20% OFF com o seu cupom, um desconto maior que o cupom anunciado no site.", q:"hoje"}
   ];
 
 
@@ -372,9 +372,9 @@ footer{margin-top:28px;font-size:14px;color:var(--muted)}
      tamanhoGrupo: total de embaixadoras do grupo 5 (20 participando + 16 faltando = 36 = 30% de 119) */
   const TAMANHO_GRUPO = 119;
   const PLACAR = {
-    atualizado: "29/11 às 12h30",
-    atual:    {posicao: 5, total: 383.41, vendas: 59.41, posts: 324, participacao: 48.74, venderam: 18},
-    anterior: {posicao: 4, total: 278.77, vendas: 29.77, posts: 249, participacao: 39.50, venderam: 10}
+    atualizado: "30/11 às 12h30",
+    atual:    {posicao: 5, total: 413.22, vendas: 79.22, posts: 334, participacao: 49.58, venderam: 22},
+    anterior: {posicao: 5, total: 383.41, vendas: 59.41, posts: 324, participacao: 48.74, venderam: 18}
   };
   /* Lista da Guava com quem ainda não completou os 10 pontos de post (null quando não houver lista atual) */
   const LISTA_POSTS = null;
@@ -382,13 +382,13 @@ footer{margin-top:28px;font-size:14px;color:var(--muted)}
   const INICIO = {quando: "23/11", total: 8.00, participacao: 6.72, venderam: 0};
   /* Ranking de todos os grupos, igual ao placar da Guava (participacao e venderam: null quando não divulgado) */
   const RANKING = [
-    {grupo: "Grupo 2", posts: 464, vendas: 218.41, total: 682.41, participacao: 49.58, venderam: 24},
-    {grupo: "Grupo 7", posts: 512, vendas: 139.70, total: 651.70, participacao: 60.83, venderam: 27},
-    {grupo: "Grupo 1", posts: 462, vendas: 95.20, total: 557.20, participacao: 56.52, venderam: 32},
-    {grupo: "Grupo 4", posts: 276, vendas: 113.90, total: 389.90, participacao: 54.65, venderam: 25},
-    {grupo: "Grupo 5", posts: 324, vendas: 59.41, total: 383.41, participacao: 48.74, venderam: 18},
-    {grupo: "Grupo 3", posts: 277, vendas: 86.95, total: 363.95, participacao: 50.00, venderam: 24},
-    {grupo: "Grupo 6", posts: 240, vendas: 28.51, total: 268.51, participacao: 32.52, venderam: 14}
+    {grupo: "Grupo 2", posts: 498, vendas: 294.08, total: 792.08, participacao: 52.10, venderam: 26},
+    {grupo: "Grupo 7", posts: 524, vendas: 139.70, total: 663.70, participacao: 61.67, venderam: 30},
+    {grupo: "Grupo 1", posts: 481, vendas: 131.42, total: 612.42, participacao: 58.26, venderam: 34},
+    {grupo: "Grupo 4", posts: 283, vendas: 133.88, total: 416.88, participacao: 55.81, venderam: 25},
+    {grupo: "Grupo 5", posts: 334, vendas: 79.22, total: 413.22, participacao: 49.58, venderam: 22},
+    {grupo: "Grupo 3", posts: 289, vendas: 88.77, total: 377.77, participacao: 51.14, venderam: 24},
+    {grupo: "Grupo 6", posts: 251, vendas: 34.73, total: 285.73, participacao: 32.52, venderam: 18}
   ];
   /* Cupons do grupo 5 que ainda não venderam no Duelo (lista da Guava) */
   const CUPONS_SEM_VENDA = {
