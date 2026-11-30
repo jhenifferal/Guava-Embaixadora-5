@@ -204,7 +204,7 @@ footer{margin-top:28px;font-size:14px;color:var(--muted)}
         <div><b id="cd-m">00</b><span>min</span></div>
         <div><b id="cd-s">00</b><span>seg</span></div>
       </div>
-      <p id="cd-txt">O Duelo vai até segunda, 30/11.</p>
+      <p id="cd-txt">Posts e vendas até 23h59 de hoje contam. Resultado oficial em 02/12.</p>
     </section>
 
     <section class="card score" aria-labelledby="t-score">
@@ -372,9 +372,9 @@ footer{margin-top:28px;font-size:14px;color:var(--muted)}
      tamanhoGrupo: total de embaixadoras do grupo 5 (20 participando + 16 faltando = 36 = 30% de 119) */
   const TAMANHO_GRUPO = 119;
   const PLACAR = {
-    atualizado: "30/11 às 12h30",
-    atual:    {posicao: 5, total: 413.22, vendas: 79.22, posts: 334, participacao: 49.58, venderam: 22},
-    anterior: {posicao: 5, total: 383.41, vendas: 59.41, posts: 324, participacao: 48.74, venderam: 18}
+    atualizado: "30/11 às 17h (parcial)",
+    atual:    {posicao: 5, total: 422.90, vendas: 79.90, posts: 343, participacao: 49.58, venderam: 22},
+    anterior: {posicao: 5, total: 413.22, vendas: 79.22, posts: 334, participacao: 49.58, venderam: 22}
   };
   /* Lista da Guava com quem ainda não completou os 10 pontos de post (null quando não houver lista atual) */
   const LISTA_POSTS = null;
@@ -382,13 +382,13 @@ footer{margin-top:28px;font-size:14px;color:var(--muted)}
   const INICIO = {quando: "23/11", total: 8.00, participacao: 6.72, venderam: 0};
   /* Ranking de todos os grupos, igual ao placar da Guava (participacao e venderam: null quando não divulgado) */
   const RANKING = [
-    {grupo: "Grupo 2", posts: 498, vendas: 294.08, total: 792.08, participacao: 52.10, venderam: 26},
-    {grupo: "Grupo 7", posts: 524, vendas: 139.70, total: 663.70, participacao: 61.67, venderam: 30},
-    {grupo: "Grupo 1", posts: 481, vendas: 131.42, total: 612.42, participacao: 58.26, venderam: 34},
-    {grupo: "Grupo 4", posts: 283, vendas: 133.88, total: 416.88, participacao: 55.81, venderam: 25},
-    {grupo: "Grupo 5", posts: 334, vendas: 79.22, total: 413.22, participacao: 49.58, venderam: 22},
-    {grupo: "Grupo 3", posts: 289, vendas: 88.77, total: 377.77, participacao: 51.14, venderam: 24},
-    {grupo: "Grupo 6", posts: 251, vendas: 34.73, total: 285.73, participacao: 32.52, venderam: 18}
+    {grupo: "Grupo 2", posts: 500, vendas: 304.21, total: 804.21, participacao: 52.10, venderam: 26},
+    {grupo: "Grupo 7", posts: 524, vendas: 185.11, total: 709.11, participacao: 61.67, venderam: 30},
+    {grupo: "Grupo 1", posts: 491, vendas: 142.90, total: 633.90, participacao: 58.26, venderam: 34},
+    {grupo: "Grupo 4", posts: 302, vendas: 142.03, total: 444.03, participacao: 55.81, venderam: 25},
+    {grupo: "Grupo 5", posts: 343, vendas: 79.90, total: 422.90, participacao: 49.58, venderam: 22},
+    {grupo: "Grupo 3", posts: 290, vendas: 89.88, total: 379.88, participacao: 51.14, venderam: 24},
+    {grupo: "Grupo 6", posts: 252, vendas: 38.37, total: 290.37, participacao: 32.52, venderam: 18}
   ];
   /* Cupons do grupo 5 que ainda não venderam no Duelo (lista da Guava) */
   const CUPONS_SEM_VENDA = {
@@ -530,7 +530,7 @@ footer{margin-top:28px;font-size:14px;color:var(--muted)}
     const ms = FIM - Date.now();
     if (ms <= 0) {
       cdEls.forEach(e => e.textContent = "0");
-      cdTxt.textContent = "O Duelo terminou. Obrigada por cada post e cada venda, time 5 💖";
+      cdTxt.textContent = "O Duelo terminou! A Guava divulga o resultado oficial em 02/12. Obrigada por cada post e cada venda, time 5 💖";
       clearInterval(timer); return;
     }
     const s = Math.floor(ms / 1000);
