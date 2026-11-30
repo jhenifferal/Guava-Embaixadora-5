@@ -372,21 +372,23 @@ footer{margin-top:28px;font-size:14px;color:var(--muted)}
      tamanhoGrupo: total de embaixadoras do grupo 5 (20 participando + 16 faltando = 36 = 30% de 119) */
   const TAMANHO_GRUPO = 119;
   const PLACAR = {
-    atualizado: "27/11 às 11h",
-    atual:    {posicao: 4, total: 278.77, vendas: 29.77, posts: 249, participacao: 39.50, venderam: 10},
-    anterior: {posicao: 4, total: 233.34, vendas: 27.34, posts: 206, participacao: 34.45, venderam: 8}
+    atualizado: "29/11 às 12h30",
+    atual:    {posicao: 5, total: 383.41, vendas: 59.41, posts: 324, participacao: 48.74, venderam: 18},
+    anterior: {posicao: 4, total: 278.77, vendas: 29.77, posts: 249, participacao: 39.50, venderam: 10}
   };
-  /* Lista da Guava com quem ainda não completou os 10 pontos de post (sem nomes, só a conta) */
-  const LISTA_POSTS = {enviada: "27/11 às 11:18", abaixoDe10: 32, pontosQueFaltam: 221, soStories: 123};
+  /* Lista da Guava com quem ainda não completou os 10 pontos de post (null quando não houver lista atual) */
+  const LISTA_POSTS = null;
+  /* Primeiro placar do Duelo, pra mostrar a evolução do time */
+  const INICIO = {quando: "23/11", total: 8.00, participacao: 6.72, venderam: 0};
   /* Ranking de todos os grupos, igual ao placar da Guava (participacao e venderam: null quando não divulgado) */
   const RANKING = [
-    {grupo: "Grupo 2", posts: 408, vendas: 128.46, total: 536.46, participacao: 46.22, venderam: 17},
-    {grupo: "Grupo 7", posts: 412, vendas: 81.84, total: 493.84, participacao: 49.17, venderam: 19},
-    {grupo: "Grupo 1", posts: 348, vendas: 37.77, total: 385.77, participacao: 47.83, venderam: 16},
-    {grupo: "Grupo 5", posts: 249, vendas: 29.77, total: 278.77, participacao: 39.50, venderam: 10},
-    {grupo: "Grupo 3", posts: 228, vendas: 39.19, total: 267.19, participacao: 42.05, venderam: 12},
-    {grupo: "Grupo 4", posts: 199, vendas: 56.37, total: 255.37, participacao: 43.02, venderam: 16},
-    {grupo: "Grupo 6", posts: 187, vendas: 16.41, total: 203.41, participacao: 28.46, venderam: 7}
+    {grupo: "Grupo 2", posts: 464, vendas: 218.41, total: 682.41, participacao: 49.58, venderam: 24},
+    {grupo: "Grupo 7", posts: 512, vendas: 139.70, total: 651.70, participacao: 60.83, venderam: 27},
+    {grupo: "Grupo 1", posts: 462, vendas: 95.20, total: 557.20, participacao: 56.52, venderam: 32},
+    {grupo: "Grupo 4", posts: 276, vendas: 113.90, total: 389.90, participacao: 54.65, venderam: 25},
+    {grupo: "Grupo 5", posts: 324, vendas: 59.41, total: 383.41, participacao: 48.74, venderam: 18},
+    {grupo: "Grupo 3", posts: 277, vendas: 86.95, total: 363.95, participacao: 50.00, venderam: 24},
+    {grupo: "Grupo 6", posts: 240, vendas: 28.51, total: 268.51, participacao: 32.52, venderam: 14}
   ];
   /* Cupons do grupo 5 que ainda não venderam no Duelo (lista da Guava) */
   const CUPONS_SEM_VENDA = {
@@ -447,11 +449,12 @@ footer{margin-top:28px;font-size:14px;color:var(--muted)}
   if (eu > 0) {
     const acima = ord[eu - 1], gap = Math.round((acima.total - ord[eu].total) * 100) / 100;
     const posts = Math.floor(gap) + 1;
-    dicas.push(`Com <b>${posts} posts a mais</b> o time passa o ${esc(acima.grupo)}.`);
-    if (eu > 1) dicas.push(`Pro 1º lugar faltam <b>${n2(ord[0].total - ord[eu].total)} pontos</b>.`);
+    dicas.push(`Faltam só <b>${n2(gap)} pontos</b> pro time passar o ${esc(acima.grupo)}: são <b>${posts} posts</b> de quem ainda não fechou os 10, ou ${posts} Géis de Sobrancelhas vendidos, ou R$ ${nf(Math.ceil((gap + 0.01) * 100))} em vendas.`);
+    if (eu > 1 && ord[0].total - ord[eu].total < 100) dicas.push(`Pro 1º lugar faltam <b>${n2(ord[0].total - ord[eu].total)} pontos</b>.`);
     if (eu < ord.length - 1) { const abaixo = ord[eu + 1], folga = Math.round((ord[eu].total - abaixo.total) * 100) / 100; if (folga < 15) dicas.push(`Atenção: o ${esc(abaixo.grupo)} está só <b>${n2(folga)} ${folga === 1 ? "ponto" : "pontos"} atrás</b>.`); }
   } else if (eu === 0) dicas.push("O time está em <b>1º lugar</b>. Bora segurar!");
   dicas.push("Cada <b>Gel de Sobrancelhas</b> vendido vale <b>1 ponto</b>, o mesmo que R$ 100 em vendas.");
+  if (INICIO) dicas.unshift(`<b>Olha a nossa evolução:</b> no dia ${INICIO.quando} o time tinha ${n2(INICIO.total)} pontos, ${n2(INICIO.participacao)}% de participação e ${INICIO.venderam} embaixadoras com venda. Agora são <b>${n2(A.total)} pontos</b>, <b>${n2(A.participacao)}%</b> e <b>${A.venderam} vendendo</b>.`);
   if (A.participacao >= 30 && A.venderam >= 10) dicas.unshift(`<b>GRUPO VALIDADO!</b> Batemos os 30% de participação e as 10 embaixadoras com venda. Agora cada ponto conta pra subir no ranking.`);
   if (LISTA_POSTS) dicas.push(`Pela lista da Guava de <b>${LISTA_POSTS.enviada}</b>, ${LISTA_POSTS.abaixoDe10} meninas ainda não completaram os 10 pontos e podem somar <b>${LISTA_POSTS.pontosQueFaltam} pontos</b>. Só com 1 story por dia até 30/11, são +${LISTA_POSTS.soStories}. <b>Quem não está na lista já fez o limite de 10 pontos</b>: o foco agora é vender e engajar as colegas.`);
   if (A.participacao != null && A.participacao >= 30 && !(A.venderam >= 10)) dicas.push(`<b>Meta de 30% batida</b>: o time está com ${n2(A.participacao)}% de participação. Agora é não deixar cair.`);
@@ -469,6 +472,7 @@ footer{margin-top:28px;font-size:14px;color:var(--muted)}
   const validados = RANKING.filter(r => r.participacao >= 30 && r.venderam >= 10).length;
   const meio = RANKING.filter(r => !(r.participacao >= 30 && r.venderam >= 10) && (r.participacao >= 30 || r.venderam >= 10));
   document.getElementById("valid").textContent = semValid ? "A validação dos grupos não veio nesse placar. Os traços entram assim que a Guava divulgar."
+    : validados === RANKING.length ? `Todos os ${RANKING.length} grupos estão validados, inclusive o nosso! Agora a disputa é só por pontos.`
     : validados ? `Validados até agora: ${RANKING.filter(r => r.participacao >= 30 && r.venderam >= 10).map(r => r.grupo).join(", ")}. ${A.participacao >= 30 && A.venderam >= 10 ? "O grupo 5 também está validado!" : "O grupo 5 precisa de " + [A.participacao < 30 ? "30% de participação" : "", A.venderam < 10 ? (10 - A.venderam) + " embaixadoras com venda" : ""].filter(Boolean).join(" e ") + " pra entrar."}`
     : "Nenhum grupo validado até agora." + (meio.length ? " " + meio.map(r => `${r.grupo} já bateu ${r.venderam >= 10 ? "as 10 com venda" : "os 30%"}, mas ainda falta ${r.venderam >= 10 ? "participação" : "venda"}.`).join(" ") : "");
 
